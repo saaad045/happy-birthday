@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dearest Nahaaawwwl - Happy 21st Birthday!</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Great+Vibes&family=Playfair+Display:wght@700&family=Sacramento&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff6b9d;
+            --light-pink: #ffb6c1;
+            --lavender: #d867ff;
+            --pastel-purple: #c9a8ff;
+            --pastel-yellow: #ffdd00;
+            --gold: #ffd700;
+            --white: #fff9fb;
+            --shadow: rgba(255, 105, 180, 0.3);
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: radial-gradient(ellipse at top, #1a0a2a 0%, #0a0a1a 70%);
+            color: var(--white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated GIF Backgrounds */
+        .gif-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+            background: 
+                url('https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif') center/contain no-repeat,
+                radial-gradient(circle at 30% 30%, rgba(255, 107, 157, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(216, 103, 255, 0.15) 0%, transparent 50%);
+            animation: backgroundFloat 20s infinite alternate;
+        }
+
+        .fireworks-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.3;
+            background: url('https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif') center/cover no-repeat;
+        }
+
+        .dancing-hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.2;
+            background: url('https://media.giphy.com/media/3o7abAHdYvZdBNnGZq/giphy.gif') center/cover no-repeat;
+        }
+
+        /* Confetti container */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            width: 100%;
+        }
+
+        /* Hero section */
+        .hero-section {
+            padding: 40px 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            border-radius: 20px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 107, 157, 0.2) 0%, 
+                rgba(216, 103, 255, 0.15) 30%, 
+                transparent 70%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px var(--shadow),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .birthday-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 6.5rem);
+            background: linear-gradient(to right, 
+                #ff9ec0, #ff6b9d, #ff3366, #d867ff, #c9a8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5),
+                         0 0 60px rgba(216, 103, 255, 0.3);
+            margin-bottom: 20px;
+            animation: romanticGlow 3s infinite alternate;
+            position: relative;
+            padding-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .birthday-heading::after {
+            content: '✨🎂✨';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            animation: sparkleSpin 4s infinite linear;
+        }
+
+        .birthday-subtitle {
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--pastel-yellow);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 221, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        /* Midnight Countdown Section */
+        .midnight-countdown {
+            margin: 40px 0;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, 
+                rgba(26, 10, 42, 0.9), 
+                rgba(10, 10, 26, 0.9));
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5),
+                        inset 0 0 40px rgba(255, 107, 157, 0.1);
+        }
+
+        .midnight-countdown::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, 
+                transparent, var(--pink), var(--lavender), transparent);
+        }
+
+        .countdown-clock {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            color: var(--gold);
+            text-shadow: 0 0 25px var(--gold),
+                         0 0 50px rgba(255, 215, 0, 0.5);
+            margin: 20px 0;
+            animation: clockPulse 2s infinite;
+            line-height: 1.1;
+        }
+
+        .countdown-message {
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--light-pink);
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* NEW: Poll / Fun Quiz Section */
+        .quiz-section {
+            margin: 40px 0;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, 
+                rgba(255, 221, 0, 0.1), 
+                rgba(255, 107, 157, 0.15));
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-question {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: var(--pastel-yellow);
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: linear-gradient(145deg, 
+                rgba(255, 107, 157, 0.2), 
+                rgba(216, 103, 255, 0.2));
+            border: none;
+            padding: 15px 20px;
+            border-radius: 15px;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(145deg, 
+                rgba(255, 107, 157, 0.4), 
+                rgba(216, 103, 255, 0.4));
+            border-color: var(--pink);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .quiz-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--pastel-yellow);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* NEW: Virtual Gift Section */
+        .gift-section {
+            margin: 40px 0;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, 
+                rgba(216, 103, 255, 0.15), 
+                rgba(201, 168, 255, 0.15));
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .gift-box:hover {
+            transform: rotateY(20deg) rotateX(10deg);
+        }
+
+        .box-bottom {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff3366, #ff0066);
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.4);
+        }
+
+        .box-lid {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(45deg, #ff6699, #ff3366);
+            position: absolute;
+            top: -20px;
+            border-radius: 10px;
+            transform-origin: bottom;
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 20px rgba(255, 51, 102, 0.4);
+        }
+
+        .gift-box.open .box-lid {
+            transform: rotateX(-120deg);
+        }
+
+        .gift-ribbon {
+            width: 100%;
+            height: 30px;
+            background: var(--gold);
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .gift-ribbon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .gift-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .gift-box.open .gift-content {
+            opacity: 1;
+            animation: bounceIn 0.5s ease;
+        }
+
+        .virtual-gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .virtual-gift {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .virtual-gift:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .gift-icon {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* NEW: Thank You Section */
+        .thankyou-section {
+            margin: 40px 0;
+            padding: 40px 20px;
+            background: linear-gradient(145deg, 
+                rgba(255, 182, 193, 0.2), 
+                rgba(255, 107, 157, 0.15));
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .thankyou-hearts {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .thankyou-message {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            line-height: 1.8;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--gold);
+            background: linear-gradient(45deg, var(--pink), var(--gold), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Existing sections (simplified for space) */
+        .wish-jar-section,
+        .photo-album-section,
+        .love-meter-section,
+        .candles-section {
+            margin: 40px 0;
+            padding: 30px 20px;
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-family: 'Pacifico', cursive;
+            line-height: 1.2;
+        }
+
+        /* Animations */
+        @keyframes backgroundFloat {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        @keyframes romanticGlow {
+            0% { text-shadow: 0 0 15px rgba(255, 107, 157, 0.5); }
+            100% { text-shadow: 0 0 35px rgba(255, 107, 157, 0.8), 
+                            0 0 60px rgba(216, 103, 255, 0.6); }
+        }
+
+        @keyframes sparkleSpin {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        @keyframes clockPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            70% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Music player */
+        #music-player {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        #play-music {
+            background: linear-gradient(145deg, var(--pink), var(--lavender));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            max-width: 300px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .hero-section,
+            .midnight-countdown,
+            .quiz-section,
+            .gift-section,
+            .thankyou-section,
+            .wish-jar-section,
+            .photo-album-section,
+            .love-meter-section,
+            .candles-section {
+                padding: 25px 15px;
+                margin: 25px 0;
+                border-radius: 20px;
+            }
+
+            .countdown-clock {
+                font-size: clamp(2.5rem, 8vw, 5rem);
+            }
+
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+
+            .virtual-gifts-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 15px;
+            }
+
+            .quiz-container {
+                padding: 20px 15px;
+            }
+
+            .thankyou-message {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-heading::after {
+                bottom: -10px;
+            }
+
+            .virtual-gifts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quiz-options {
+                gap: 10px;
+            }
+
+            .quiz-option {
+                padding: 12px 15px;
+                font-size: 1.1rem;
+            }
+
+            .gift-box {
+                width: 120px;
+                height: 120px;
+            }
+
+            .gif-background,
+            .fireworks-background,
+            .dancing-hearts-background {
+                opacity: 0.2;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .birthday-heading {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+
+            .birthday-subtitle {
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+            }
+
+            .virtual-gifts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* NEW SECTION 1: Birthday Wish Jar */
+        .wish-jar-section {
+            margin: 40px 0;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, 
+                rgba(255, 107, 157, 0.1), 
+                rgba(216, 103, 255, 0.1));
+            border-radius: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .wish-jar {
+            width: 150px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .jar-body {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.15), 
+                rgba(255, 255, 255, 0.05));
+            border-radius: 50px 50px 60px 60px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .jar-lid {
+            width: 170px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--gold), #ffaa00);
+            border-radius: 10px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .wishes-container {
+            padding: 10px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wish-note {
+            background: linear-gradient(45deg, var(--pink), var(--lavender));
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            transform: rotate(-3deg);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 90%;
+            text-align: center;
+        }
+
+        .wish-note:hover {
+            transform: rotate(0deg) scale(1.1);
+            z-index: 2;
+        }
+
+        .wish-button {
+            background: linear-gradient(145deg, var(--pink), var(--lavender));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .wish-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.6);
+        }
+        /* NEW SECTION 2: Memory Photo Album */
+        .photo-album-section {
+            margin: 40px 0;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, 
+                rgba(216, 103, 255, 0.1), 
+                rgba(201, 168, 255, 0.1));
+            border-radius: 25px;
+            text-align: center;
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-frame {
+            position: relative;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--pink);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px;
+            font-size: 0.9rem;
+            font-family: 'Sacramento', cursive;
+        }
+.forever-section {
+            margin: 40px 0;
+            padding: 40px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .forever-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            background: linear-gradient(45deg, 
+                var(--pink), var(--gold), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+            animation: foreverGlow 3s infinite alternate;
+            line-height: 1.1;
+        }
+
+        /* Animations */
+        @keyframes romanticGlow {
+            0% { text-shadow: 0 0 15px rgba(255, 107, 157, 0.5); }
+            100% { text-shadow: 0 0 35px rgba(255, 107, 157, 0.8), 
+                            0 0 60px rgba(216, 103, 255, 0.6); }
+        }
+
+        @keyframes sparkleSpin {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes foreverGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2) translateY(-5px); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+         @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .hero-section,
+            .wish-jar-section,
+            .photo-album-section,
+            .love-meter-section,
+            .candles-section,
+            .memory-lane,
+            .promises-section,
+            .love-letter-section {
+                padding: 25px 15px;
+                margin: 25px 0;
+                border-radius: 20px;
+            }
+
+            .birthday-heading {
+                margin-bottom: 15px;
+            }
+
+            .wish-jar {
+                width: 120px;
+                height: 150px;
+            }
+
+            .jar-lid {
+                width: 140px;
+            }
+
+            .album-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .photo-frame {
+                height: 200px;
+            }
+
+            .love-meter {
+                width: 180px;
+                height: 180px;
+            }
+
+            .meter-center {
+                width: 120px;
+                height: 120px;
+                font-size: 2rem;
+            }
+
+            .candle {
+                width: 40px;
+                height: 120px;
+            }
+
+            .candles-container {
+                gap: 10px;
+            }
+
+            .section-title {
+                margin-bottom: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-heading::after {
+                bottom: -10px;
+            }
+            
+            .album-grid {
+                grid-template-columns: 1fr;
+                max-width: 250px;
+                margin: 20px auto;
+            }
+
+            .photo-frame {
+                height: 180px;
+            }
+
+            .wish-jar {
+                width: 100px;
+                height: 130px;
+            }
+
+            .jar-lid {
+                width: 120px;
+            }
+
+            .wish-note {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+
+            .love-meter {
+                width: 150px;
+                height: 150px;
+            }
+
+            .meter-center {
+                width: 100px;
+                height: 100px;
+                font-size: 1.5rem;
+            }
+
+            .candle {
+                width: 35px;
+                height: 100px;
+            }
+
+            .forever-text {
+                font-size: clamp(2rem, 6vw, 4rem);
+            }
+
+            .meter-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .meter-btn {
+                width: 80%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .birthday-heading {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+
+            .birthday-subtitle {
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+            }
+
+            .candles-container {
+                gap: 8px;
+            }
+
+            .candle {
+                width: 30px;
+                height: 90px;
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .stars-layer,
+            #music-player {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated GIF Backgrounds -->
+    <div class="gif-background"></div>
+    <div class="fireworks-background"></div>
+    <div class="dancing-hearts-background"></div>
+    <div id="confetti-container"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="birthday-heading">Happy 21st Birthday My Love!</h1>
+            <h2 class="birthday-subtitle">To My Dearest Nahaaawwwl</h2>
+            <div style="font-size: clamp(1.2rem, 3vw, 2rem); color: var(--light-pink); margin: 15px 0; font-family: 'Sacramento', cursive;">
+                Today marks the beginning of forever with you 💖
+            </div>
+            <div style="font-size: clamp(1rem, 2.5vw, 1.5rem); max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                On this magical day, as you turn 21, I want to create a world of romance and beauty just for you. 
+                Every moment with you feels like a fairy tale, and today, I want to make it real.
+            </div>
+        </section>
+
+        <!-- NEW: Midnight Countdown with Confetti -->
+        <section class="midnight-countdown">
+            <h2 class="section-title">✨ Midnight Magic Countdown ✨</h2>
+            <div class="countdown-clock" id="countdown-clock">00:00:00</div>
+            <div class="countdown-message" id="countdown-message">
+                🎉 HAPPY BIRTHDAY! 🎂<br>
+                It's your special moment! ✨
+            </div>
+            <p style="font-size: clamp(1.2rem, 2.5vw, 1.8rem); color: var(--light-pink); max-width: 700px; margin: 20px auto; line-height: 1.5;">
+                When the clock strikes midnight, magic happens!<br>
+                Get ready for the biggest birthday surprise! 🎁
+            </p>
+        </section>
+
+        <!-- Existing Wish Jar Section -->
+        <section class="wish-jar-section">
+            <h2 class="section-title">Make a Birthday Wish 🌟</h2>
+            <div class="wish-jar" id="wishJar">
+                <div class="jar-lid"></div>
+                <div class="jar-body">
+                    <div class="wishes-container" id="wishesContainer">
+                        <div class="wish-note" onclick="showWish(0)">Happiness Forever</div>
+                        <div class="wish-note" onclick="showWish(1)">Endless Love</div>
+                        <div class="wish-note" onclick="showWish(2)">Beautiful Memories</div>
+                    </div>
+                </div>
+            </div>
+            <button class="wish-button" onclick="addNewWish()">Add Your Wish 💫</button>
+            <div id="wishMessage" style="margin-top: 20px; font-size: 1.2rem; color: var(--pastel-yellow); 
+                                         font-family: 'Sacramento', cursive; min-height: 30px;"></div>
+        </section>
+
+        <!-- NEW: Poll / Fun Quiz Section -->
+        <section class="quiz-section">
+            <h2 class="section-title">Our Love Quiz 💝</h2>
+            <div class="quiz-container">
+                <div class="quiz-question" id="quiz-question">
+                    What's the sweetest thing about our relationship?
+                </div>
+                <div class="quiz-options">
+                    <button class="quiz-option" onclick="submitQuizAnswer(0)">
+                        Your beautiful smile that lights up my world
+                    </button>
+                    <button class="quiz-option" onclick="submitQuizAnswer(1)">
+                        How we understand each other without words
+                    </button>
+                    <button class="quiz-option" onclick="submitQuizAnswer(2)">
+                        Our endless laughter and fun moments
+                    </button>
+                    <button class="quiz-option" onclick="submitQuizAnswer(3)">
+                        The way your love makes me a better person
+                    </button>
+                </div>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+            <button class="wish-button" onclick="nextQuizQuestion()" style="margin-top: 20px;">
+                Next Question ➡️
+            </button>
+        </section>
+
+        <!-- NEW: Virtual Gift Section -->
+        <section class="gift-section">
+            <h2 class="section-title">Your Virtual Birthday Gifts 🎁</h2>
+            
+            <div class="gift-box" id="main-gift-box" onclick="toggleGiftBox()">
+                <div class="box-bottom"></div>
+                <div class="box-lid"></div>
+                <div class="gift-ribbon"></div>
+                <div class="gift-content">💖</div>
+            </div>
+
+            <div class="virtual-gifts-grid">
+                <div class="virtual-gift" onclick="openVirtualGift('love')">
+                    <span class="gift-icon">💝</span>
+                    <h3>Endless Love</h3>
+                    <p>My heart is yours forever</p>
+                </div>
+                <div class="virtual-gift" onclick="openVirtualGift('memories')">
+                    <span class="gift-icon">📸</span>
+                    <h3>Sweet Memories</h3>
+                    <p>Moments to cherish always</p>
+                </div>
+                <div class="virtual-gift" onclick="openVirtualGift('future')">
+                    <span class="gift-icon">🌟</span>
+                    <h3>Bright Future</h3>
+                    <p>Dreams we'll achieve together</p>
+                </div>
+                <div class="virtual-gift" onclick="openVirtualGift('happiness')">
+                    <span class="gift-icon">😊</span>
+                    <h3>Pure Happiness</h3>
+                    <p>Smiles that never fade</p>
+                </div>
+            </div>
+
+            <div id="gift-message" style="margin-top: 20px; font-size: 1.2rem; color: var(--gold); 
+                                          font-family: 'Sacramento', cursive; min-height: 30px;"></div>
+        </section>
+
+        <!-- Existing Photo Album Section -->
+        <section class="photo-album-section">
+            <h2 class="section-title">Our Precious Memories 📸</h2>
+            <div class="album-grid">
+                <div class="photo-frame" onclick="showPhoto(1)">
+                    <div class="photo-placeholder">💖</div>
+                    <div class="photo-caption">Our First Date</div>
+                </div>
+                <div class="photo-frame" onclick="showPhoto(2)">
+                    <div class="photo-placeholder">✨</div>
+                    <div class="photo-caption">Special Moments</div>
+                </div>
+                <div class="photo-frame" onclick="showPhoto(3)">
+                    <div class="photo-placeholder">🎂</div>
+                    <div class="photo-caption">Birthday Celebrations</div>
+                </div>
+                <div class="photo-frame" onclick="showPhoto(4)">
+                    <div class="photo-placeholder">🌹</div>
+                    <div class="photo-caption">Romantic Evenings</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Thank You Section -->
+        <section class="thankyou-section">
+            <h2 class="section-title">Thank You For Being You 💌</h2>
+            <div class="thankyou-hearts">💖💖💖</div>
+            <div class="thankyou-message">
+                My dearest Nahaaawwwl,<br><br>
+                Thank you for coming into my life and filling it with so much love, joy, and happiness.
+                You are the most amazing person I've ever known, and I feel incredibly blessed to celebrate
+                your 21st birthday with you.<br><br>
+                Thank you for your beautiful smile, your kind heart, your endless love, and for being
+                my best friend, my partner, and my everything. You make every day special just by being you.<br><br>
+                I can't wait to create more beautiful memories with you and watch all your dreams come true.
+                You deserve the world and more, my love. Happy 21st birthday! 🎂🎉
+            </div>
+            <div class="signature">
+                With all my love, forever
+            </div>
+            <div style="margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="wish-button" onclick="createLoveHeart()">
+                    💖 Send Love
+                </button>
+                <button class="wish-button" onclick="createKissAnimation()">
+                    💋 Send Kiss
+                </button>
+                <button class="wish-button" onclick="createHugAnimation()">
+                    🤗 Virtual Hug
+                </button>
+            </div>
+        </section>
+
+        <!-- Existing Forever Section -->
+        <section class="forever-section">
+            <div class="forever-text">FOREVER & ALWAYS</div>
+            <p style="font-size: clamp(1.2rem, 3vw, 2rem); color: var(--light-pink); margin-top: 20px; font-family: 'Sacramento', cursive;">
+                You and me, always and forever 💕
+            </p>
+        </section>
+    </div>
+
+    <script>
+        // Confetti System
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            
+            const emojis = ['🎉', '🎊', '✨', '🎂', '🎁', '💖', '💫', '🌟', '❤️', '💕', '💝', '💘', '🥳', '🎈'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.opacity = '0.8';
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+            
+            // Add sparkle sound effect
+            playSound('sparkle');
+        }
+
+        function createMiniConfetti(x, y) {
+            const container = document.getElementById('confetti-container');
+            const emojis = ['✨', '🌟', '💫', '💖', '💕'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = x + Math.random() * 100 - 50 + 'px';
+                confetti.style.top = y + Math.random() * 100 - 50 + 'px';
+                confetti.style.fontSize = Math.random() * 15 + 10 + 'px';
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s linear forwards`;
+                confetti.style.opacity = '0.9';
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        // Midnight Countdown
+        function updateCountdown() {
+            const clock = document.getElementById('countdown-clock');
+            const message = document.getElementById('countdown-message');
+            const now = new Date();
+            const hours = 23 - now.getHours();
+            const minutes = 59 - now.getMinutes();
+            const seconds = 59 - now.getSeconds();
+            
+            const displayHours = hours.toString().padStart(2, '0');
+            const displayMinutes = minutes.toString().padStart(2, '0');
+            const displaySeconds = seconds.toString().padStart(2, '0');
+            
+            clock.textContent = `${displayHours}:${displayMinutes}:${displaySeconds}`;
+            
+            // Check if it's midnight
+            if (hours === 23 && minutes === 59 && seconds >= 55) {
+                clock.style.animation = 'clockPulse 0.5s infinite';
+                clock.style.color = '#ff0000';
+                
+                if (seconds === 59) {
+                    // Last second before midnight
+                    setTimeout(() => {
+                        clock.textContent = '00:00:00';
+                        message.style.display = 'block';
+                        createConfetti();
+                        playSound('birthday');
+                        
+                        // Big birthday message
+                        showBirthdaySurprise();
+                    }, 1000);
+                }
+            } else {
+                clock.style.animation = 'clockPulse 2s infinite';
+                clock.style.color = 'var(--gold)';
+                message.style.display = 'none';
+            }
+        }
+
+        // Quiz System
+        const quizQuestions = [
+            {
+                question: "What's your favorite thing about me?",
+                options: [
+                    "Your beautiful eyes that see into my soul",
+                    "Your amazing sense of humor",
+                    "Your kind and caring heart",
+                    "Everything about you!"
+                ],
+                responses: [
+                    "Aww, I love looking into your beautiful eyes too! 😍",
+                    "Your laughter is my favorite sound! 😄",
+                    "Your kindness makes the world better! 💕",
+                    "That's exactly how I feel about you! 💖"
+                ]
+            },
+            {
+                question: "What's our perfect date?",
+                options: [
+                    "Romantic dinner under the stars",
+                    "Cuddling and watching movies",
+                    "Adventure and exploring new places",
+                    "Anything as long as we're together"
+                ],
+                responses: [
+                    "Let's plan a starry night soon! 🌟",
+                    "Movie night with you is always perfect! 🎬",
+                    "Adventures with you are the best! 🗺️",
+                    "Exactly! Every moment with you is special! 💝"
+                ]
+            }
+        ];
+
+        let currentQuizQuestion = 0;
+
+        function submitQuizAnswer(answerIndex) {
+            const result = document.getElementById('quiz-result');
+            result.textContent = quizQuestions[currentQuizQuestion].responses[answerIndex];
+            result.style.display = 'block';
+            
+            createMiniConfetti(
+                event.clientX || window.innerWidth / 2,
+                event.clientY || window.innerHeight / 2
+            );
+        }
+
+        function nextQuizQuestion() {
+            currentQuizQuestion = (currentQuizQuestion + 1) % quizQuestions.length;
+            const questionElement = document.getElementById('quiz-question');
+            const resultElement = document.getElementById('quiz-result');
+            
+            questionElement.textContent = quizQuestions[currentQuizQuestion].question;
+            resultElement.style.display = 'none';
+            resultElement.textContent = '';
+            
+            // Update options
+            const options = document.querySelectorAll('.quiz-option');
+            quizQuestions[currentQuizQuestion].options.forEach((option, index) => {
+                if (options[index]) {
+                    options[index].textContent = option;
+                }
+            });
+        }
+
+        // Virtual Gift System
+        let giftOpen = false;
+
+        function toggleGiftBox() {
+            const giftBox = document.getElementById('main-gift-box');
+            const message = document.getElementById('gift-message');
+            
+            giftOpen = !giftOpen;
+            giftBox.classList.toggle('open');
+            
+            if (giftOpen) {
+                message.textContent = '🎁 You opened my heart! It contains all my love for you! 💝';
+                createMiniConfetti(
+                    giftBox.getBoundingClientRect().left + giftBox.offsetWidth / 2,
+                    giftBox.getBoundingClientRect().top + giftBox.offsetHeight / 2
+                );
+                playSound('gift');
+            } else {
+                message.textContent = '';
+            }
+        }
+
+        function openVirtualGift(type) {
+            const messages = {
+                love: "💝 My love for you is endless and grows stronger every day!",
+                memories: "📸 Every memory with you is a treasure I'll cherish forever!",
+                future: "🌟 Our future together is bright and full of amazing adventures!",
+                happiness: "😊 Your happiness is my greatest wish and my biggest joy!"
+            };
+            
+            const message = document.getElementById('gift-message');
+            message.textContent = messages[type];
+            
+            createMiniConfetti(
+                event.currentTarget.getBoundingClientRect().left + event.currentTarget.offsetWidth / 2,
+                event.currentTarget.getBoundingClientRect().top + event.currentTarget.offsetHeight / 2
+            );
+            
+            // Visual feedback
+            const gift = event.currentTarget;
+            gift.style.transform = 'scale(1.1)';
+            gift.style.boxShadow = '0 15px 30px rgba(255, 107, 157, 0.5)';
+            
+            setTimeout(() => {
+                gift.style.transform = '';
+                gift.style.boxShadow = '';
+            }, 1000);
+        }
+
+        // Thank You Section Animations
+        function createLoveHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = '50%';
+            heart.style.top = '80%';
+            heart.style.transform = 'translate(-50%, -50%)';
+            heart.style.fontSize = '4rem';
+            heart.style.zIndex = '10000';
+            heart.style.animation = 'floatUp 2s ease-out forwards';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+            
+            playSound('heart');
+        }
+
+        function createKissAnimation() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.innerHTML = '💋';
+                    kiss.style.position = 'fixed';
+                    kiss.style.left = Math.random() * 100 + 'vw';
+                    kiss.style.top = '100vh';
+                    kiss.style.fontSize = Math.random() * 25 + 15 + 'px';
+                    kiss.style.zIndex = '10000';
+                    kiss.style.animation = `confettiFall ${Math.random() * 2 + 1}s linear forwards`;
+                    
+                    document.body.appendChild(kiss);
+                    
+                    setTimeout(() => {
+                        kiss.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+            
+            playSound('kiss');
+        }
+
+        function createHugAnimation() {
+            const hug = document.createElement('div');
+            hug.innerHTML = '🤗';
+            hug.style.position = 'fixed';
+            hug.style.left = '50%';
+            hug.style.top = '50%';
+            hug.style.transform = 'translate(-50%, -50%) scale(0)';
+            hug.style.fontSize = '6rem';
+            hug.style.zIndex = '10000';
+            hug.style.animation = 'bounceIn 0.5s ease forwards';
+            
+            document.body.appendChild(hug);
+            
+            setTimeout(() => {
+                hug.style.animation = 'floatUp 1s ease-out forwards';
+                setTimeout(() => {
+                    hug.remove();
+                }, 1000);
+            }, 1500);
+            
+            playSound('hug');
+        }
+
+        // Sound System
+        function playSound(type) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                if (type === 'sparkle') {
+                    // Create sparkling sound
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.2);
+                    
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start();
+                    setTimeout(() => oscillator.stop(), 300);
+                }
+                
+                if (type === 'birthday') {
+                    // Simple birthday tune
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    let time = audioContext.currentTime;
+                    
+                    notes.forEach((freq, i) => {
+                        setTimeout(() => {
+                            const oscillator = audioContext.createOscillator();
+                            const gainNode = audioContext.createGain();
+                            
+                            oscillator.connect(gainNode);
+                            gainNode.connect(audioContext.destination);
+                            
+                            oscillator.frequency.setValueAtTime(freq, time);
+                            gainNode.gain.setValueAtTime(0.1, time);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.3);
+                            
+                            oscillator.start();
+                            setTimeout(() => oscillator.stop(), 300);
+                        }, i * 200);
+                    });
+                }
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        // Birthday Surprise
+        function showBirthdaySurprise() {
+            const surprise = document.createElement('div');
+            surprise.innerHTML = `
+                <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                            background: linear-gradient(145deg, rgba(255, 107, 157, 0.98), rgba(216, 103, 255, 0.98));
+                            padding: 40px; border-radius: 25px; z-index: 10000; text-align: center;
+                            box-shadow: 0 0 80px rgba(255, 107, 157, 0.9), 
+                                        0 0 200px rgba(216, 103, 255, 0.7);
+                            animation: bounceIn 0.5s ease; max-width: 90vw; width: 500px;
+                            border: 5px solid var(--gold);">
+                    <div style="font-size: 5rem; margin-bottom: 20px; animation: heartbeat 1s infinite;">🎂🎉✨</div>
+                    <h2 style="font-family: 'Great Vibes', cursive; font-size: clamp(2rem, 5vw, 3.5rem); 
+                               color: white; line-height: 1.2; margin-bottom: 20px;">
+                        HAPPY 21ST BIRTHDAY<br>MY LOVE! 💖
+                    </h2>
+                    <p style="font-size: clamp(1rem, 2.5vw, 1.3rem); margin: 20px 0; color: white; 
+                              line-height: 1.6; font-family: 'Dancing Script', cursive;">
+                        It's officially your birthday! 🎊<br>
+                        May all your dreams come true and may this year<br>
+                        be filled with endless love, joy, and magic! ✨
+                    </p>
+                    <button onclick="this.parentElement.remove(); createConfetti();" 
+                            style="background: var(--gold); color: #5a0a2a; border: none; 
+                                   padding: 12px 30px; border-radius: 25px; font-size: 1.2rem;
+                                   cursor: pointer; margin-top: 20px; font-family: 'Pacifico', cursive;
+                                   font-weight: bold; transition: all 0.3s;">
+                        Continue Celebration! 🎉
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(surprise);
+        }
+
+        // Existing functions (kept for compatibility)
+        const wishes = [
+            "May all your dreams come true!",
+            "Wishing you endless happiness and love!",
+            "May this year be your best one yet!",
+            "Health, wealth, and love always!",
+            "May every moment be magical!",
+            "Here's to creating beautiful memories together!"
+        ];
+
+        function showWish(index) {
+            const wishMessage = document.getElementById('wishMessage');
+            wishMessage.textContent = wishes[index];
+        }
+
+        function addNewWish() {
+            const newWishes = [
+                "May our love grow stronger every day!",
+                "Wishing you success in all your endeavors!",
+                "May happiness follow you everywhere!",
+                "Here's to many more birthdays together!",
+                "May your heart always be filled with joy!"
+            ];
+            
+            const randomWish = newWishes[Math.floor(Math.random() * newWishes.length)];
+            const wishMessage = document.getElementById('wishMessage');
+            wishMessage.textContent = randomWish;
+            createMiniConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        function showPhoto(photoNumber) {
+            const messages = [
+                "Our first date was magical! 💖",
+                "I cherish every moment with you! ✨",
+                "Happy birthday my love! 🎂",
+                "You make every day special! 🌹"
+            ];
+            
+            const photoFrame = event.currentTarget;
+            photoFrame.style.transform = 'scale(1.1)';
+            photoFrame.style.boxShadow = '0 20px 40px rgba(255, 107, 157, 0.6)';
+            
+            createMiniConfetti(
+                photoFrame.getBoundingClientRect().left + photoFrame.offsetWidth / 2,
+                photoFrame.getBoundingClientRect().top + photoFrame.offsetHeight / 2
+            );
+            
+            setTimeout(() => {
+                photoFrame.style.transform = '';
+                photoFrame.style.boxShadow = '';
+            }, 2000);
+        }
+
+        // Music Player
+        function setupMusicPlayer() {
+            const playBtn = document.getElementById('play-music');
+            const musicIcon = document.getElementById('music-icon');
+            const musicText = document.getElementById('music-text');
+            let isPlaying = false;
+            let audio = null;
+
+            function createAudio() {
+                if (!audio) {
+                    audio = new Audio('https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-705.mp3');
+                    audio.loop = true;
+                    audio.volume = 0.5;
+                }
+            }
+
+            playBtn.addEventListener('click', async function() {
+                try {
+                    createAudio();
+                    
+                    if (!isPlaying) {
+                        await audio.play();
+                        isPlaying = true;
+                        musicIcon.textContent = '🎶';
+                        musicText.textContent = 'Music Playing';
+                        this.style.background = 'linear-gradient(145deg, var(--gold), var(--pink))';
+                        createMiniConfetti(
+                            this.getBoundingClientRect().left + this.offsetWidth / 2,
+                            this.getBoundingClientRect().top + this.offsetHeight / 2
+                        );
+                    } else {
+                        audio.pause();
+                        audio.currentTime = 0;
+                        isPlaying = false;
+                        musicIcon.textContent = '🎵';
+                        musicText.textContent = 'Play Our Song';
+                        this.style.background = 'linear-gradient(145deg, var(--pink), var(--lavender))';
+                    }
+                } catch (error) {
+                    console.log('Audio play failed:', error);
+                    isPlaying = !isPlaying;
+                    if (isPlaying) {
+                        musicIcon.textContent = '🎶';
+                        musicText.textContent = 'Visual Mode';
+                        this.style.background = 'linear-gradient(145deg, var(--gold), var(--pink))';
+                    } else {
+                        musicIcon.textContent = '🎵';
+                        musicText.textContent = 'Play Our Song';
+                        this.style.background = 'linear-gradient(145deg, var(--pink), var(--lavender))';
+                    }
+                }
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            setupMusicPlayer();
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+            
+            // Initial mini confetti
+            setTimeout(() => {
+                createMiniConfetti(window.innerWidth / 2, 100);
+            }, 1000);
+            
+            // Random mini surprises
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createMiniConfetti(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }
+            }, 5000);
+        });
+
+        // Touch support for mobile
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 1) {
+                createMiniConfetti(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
